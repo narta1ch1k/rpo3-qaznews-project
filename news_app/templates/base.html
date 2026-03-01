@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="primary-header">
+            <div class="container">
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact us</a>
+                </nav>
+                <nav>
+                    <a href="#">
+                        <img src="{% static './img/Frame.svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (6).svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (2).svg' %}" alt="">
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <div class="container">
+            <div class="secondary-header">
+                <div class="container-fluid">
+                    <a href="{% url 'admin:index' %}">
+                        <img src="{% static './img/Frame (5).svg' %}" alt="">
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="logo">
+                        <img src="{% static './img/QAZNEWS.svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (3).svg' %}" alt="">
+                        <span>+7 775 586 3903</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="third-header">
+                <div class="container-fluid">
+                    <nav>
+                        <a href="{% url 'all_news_page' %}">All news</a>
+                        {% for category in categories %}
+                        <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </nav>
+                    <a href="{% url 'search_page' %}">
+                        <img src="{% static './img/Frame (4).svg' %}" alt="">
+                        <span>Search</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#">
+                <img src="{% static './img/QAZNEWS (1).svg' %}" alt="">
+            </a>
+            <p>&copy; 2026 QAZNEWS. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
